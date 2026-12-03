@@ -5,12 +5,12 @@
 ### *Plan Your Wedding, Effortlessly*
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?style=for-the-badge&logo=vercel)](https://vivaha-wedding-app.vercel.app)
-[![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react)](https://reactjs.org/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react)](https://reactjs.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.x-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
-[![Vite](https://img.shields.io/badge/Vite-4.x-646CFF?style=for-the-badge&logo=vite)](https://vitejs.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8.x-646CFF?style=for-the-badge&logo=vite)](https://vitejs.dev/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 
-A full-stack wedding planning platform connecting Indian couples with verified vendors, powered by Google Gemini AI.
+A wedding planning platform connecting Indian couples with vendors. Currently a frontend prototype with mock data; a real backend (Firebase) and Gemini-powered assistant are in progress.
 
 [Live Demo](https://vivaha-wedding-app.vercel.app) · [Report a Bug](https://github.com/Diya27Garg/Vivaha-wedding-app/issues) · [Request a Feature](https://github.com/Diya27Garg/Vivaha-wedding-app/issues)
 
@@ -103,7 +103,7 @@ A full-stack wedding planning platform connecting Indian couples with verified v
 - Exclusive Power Pair discounts
 - Real-time budget alerts
 
-### 🤖 AI Wedding Assistant (Google Gemini)
+### 🤖 AI Wedding Assistant (demo; Gemini integration in progress)
 - Context-aware responses using your wedding date, budget, location, and guest count
 - Full conversation history with typing indicator
 - Quick-access suggested questions
@@ -142,10 +142,10 @@ A full-stack wedding planning platform connecting Indian couples with verified v
 
 | Category | Technology | Version |
 |---|---|---|
-| Frontend | React | 18.x |
-| Build Tool | Vite | 4.x |
+| Frontend | React | 19.x |
+| Build Tool | Vite | 8.x |
 | Routing | React Router DOM | 7.x |
-| Styling | Tailwind CSS + Inline CSS | 3.x |
+| Styling | Inline CSS (Tailwind 3.x installed) | 3.x |
 | Icons | Lucide React | Latest |
 | Fonts | Google Fonts (DM Sans, DM Serif Display, Rozha One) | — |
 | AI | Google Gemini API | — |
@@ -157,7 +157,7 @@ A full-stack wedding planning platform connecting Indian couples with verified v
 
 ### Prerequisites
 
-- Node.js `v18+`
+- Node.js `v20.19+` (v22 recommended)
 - npm `v9+`
 - A [Google Gemini API Key](https://aistudio.google.com/app/apikey)
 

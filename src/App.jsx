@@ -1,33 +1,33 @@
 // src/App.jsx
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 
 // Import all pages
-import SplashScreen from "./pages/SplashScreen";
-import IntroScreens from "./pages/IntroScreens";
-import RealWeddings from "./pages/RealWeddings";
-import RoleSelection from "./pages/RoleSelection";
-import Login from "./pages/Login";
-import CoupleForm from "./pages/CoupleForm";
-import VendorOnboarding from "./pages/VendorForm";
-import CoupleDashboard from "./pages/CoupleDashboard";
-import Checklist from "./pages/Checklist";
-import InspirationBoard from "./pages/InspirationBoard";
-import BuildPackage from "./pages/BuildPackage";
-import CoupleProfile from "./pages/CoupleProfile";
-import VendorDashboard from "./pages/VendorDashboard";
-import Messaging from "./pages/Messaging";
-import AdminDashboard from "./pages/AdminDashboard";
-import PremiumPage from "./pages/PremiumPage";
-import InvitationDesign from "./pages/InvitationDesign";
-import BudgetPlanner from "./pages/BudgetPlanner";
-import WellnessHub from "./pages/WellnessHub";
-import SustainabilityHub from "./pages/SustainabilityHub";
-import AdminLogin from "./pages/AdminLogin";
-import RasamRiwaz from "./pages/RasamRiwaz";
-import LegalDocs from "./pages/LegalDocs";
-import AIAssistantPage from "./pages/AIAssistantPage";
-import ScheduleMeeting from "./pages/ScheduleMeeting";
+const SplashScreen = lazy(() => import("./pages/SplashScreen"));
+const IntroScreens = lazy(() => import("./pages/IntroScreens"));
+const RealWeddings = lazy(() => import("./pages/RealWeddings"));
+const RoleSelection = lazy(() => import("./pages/RoleSelection"));
+const Login = lazy(() => import("./pages/Login"));
+const CoupleForm = lazy(() => import("./pages/CoupleForm"));
+const VendorOnboarding = lazy(() => import("./pages/VendorForm"));
+const CoupleDashboard = lazy(() => import("./pages/CoupleDashboard"));
+const Checklist = lazy(() => import("./pages/Checklist"));
+const InspirationBoard = lazy(() => import("./pages/InspirationBoard"));
+const BuildPackage = lazy(() => import("./pages/BuildPackage"));
+const CoupleProfile = lazy(() => import("./pages/CoupleProfile"));
+const VendorDashboard = lazy(() => import("./pages/VendorDashboard"));
+const Messaging = lazy(() => import("./pages/Messaging"));
+const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
+const PremiumPage = lazy(() => import("./pages/PremiumPage"));
+const InvitationDesign = lazy(() => import("./pages/InvitationDesign"));
+const BudgetPlanner = lazy(() => import("./pages/BudgetPlanner"));
+const WellnessHub = lazy(() => import("./pages/WellnessHub"));
+const SustainabilityHub = lazy(() => import("./pages/SustainabilityHub"));
+const AdminLogin = lazy(() => import("./pages/AdminLogin"));
+const RasamRiwaz = lazy(() => import("./pages/RasamRiwaz"));
+const LegalDocs = lazy(() => import("./pages/LegalDocs"));
+const AIAssistantPage = lazy(() => import("./pages/AIAssistantPage"));
+const ScheduleMeeting = lazy(() => import("./pages/ScheduleMeeting"));
 
 function App() {
   const [user, setUser] = useState({ 
@@ -56,6 +56,7 @@ function App() {
 
   return (
     <BrowserRouter>
+      <Suspense fallback={<div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", color: "#AC1634", fontFamily: "'DM Sans', sans-serif" }}>Loading…</div>}>
       <Routes>
         <Route path="/" element={<SplashScreen />} />
         <Route path="/real-weddings" element={<RealWeddings />} />
@@ -82,6 +83,7 @@ function App() {
         <Route path="/ai-assistant" element={<AIAssistantPage user={user} />} />
         <Route path="/schedule-meeting/:bookingId" element={<ScheduleMeeting />} />
       </Routes>
+      </Suspense>
       
       {/* Back to Top Button */}
       {showScroll && (

@@ -5,15 +5,9 @@ import HindiLogo from "../components/HindiLogo";
 
 export default function SplashScreen() {
   const navigate = useNavigate();
-  const [showContent, setShowContent] = useState(false);
   const [showSubtitle, setShowSubtitle] = useState(false);
 
   useEffect(() => {
-    // Show logo after brief delay
-    const contentTimer = setTimeout(() => {
-      setShowContent(true);
-    }, 200);
-    
     // Show subtitle after logo
     const subtitleTimer = setTimeout(() => {
       setShowSubtitle(true);
@@ -25,7 +19,6 @@ export default function SplashScreen() {
 }, 3500);
     
     return () => {
-      clearTimeout(contentTimer);
       clearTimeout(subtitleTimer);
       clearTimeout(navigateTimer);
     };

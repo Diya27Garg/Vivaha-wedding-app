@@ -242,7 +242,7 @@ export default function BuildPackage({ user, setUser }) {
     );
   };
 
-  const renderPowerPairCard = ({ title, category1, category2, category1Value, category2Value, onCategory1Change, onCategory2Change, leftVendors, rightVendors, selectedLeft, selectedRight, onLeftSelect, onRightSelect, savings }) => (
+  const renderPowerPairCard = ({ title, category1Value, category2Value, onCategory1Change, onCategory2Change, leftVendors, rightVendors, selectedLeft, selectedRight, onLeftSelect, onRightSelect, savings }) => (
     <div style={styles.powerPairCard}>
       <h3 style={styles.powerPairTitle}>{title}</h3>
       <div style={styles.powerPairCategorySelectors}>
