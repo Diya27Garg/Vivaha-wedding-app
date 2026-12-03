@@ -12,10 +12,6 @@ export default function ScheduleMeeting() {
   const [selectedSlot, setSelectedSlot] = useState(null);
   const [slots, setSlots] = useState([]);
 
-  useEffect(() => {
-    loadBooking();
-    loadSlots();
-  }, []);
 
   const loadBooking = async () => {
     const data = await bookingService.getBooking(parseInt(bookingId));
@@ -26,6 +22,12 @@ export default function ScheduleMeeting() {
     const availableSlots = await bookingService.getAvailableSlots();
     setSlots(availableSlots);
   };
+
+  useEffect(() => {
+    loadBooking();
+    loadSlots();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- load once per booking
+  }, [bookingId]);
 
   const handleSchedule = async () => {
     if (selectedSlot) {

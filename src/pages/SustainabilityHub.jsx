@@ -19,6 +19,8 @@ export default function SustainabilityHub() {
     try { return parseInt(localStorage.getItem("sustainabilityPoints")) || 0; } catch { return 0; }
   });
   const [selectedCity, setSelectedCity] = useState("");
+  const [, setShowNGOs] = useState(false);
+  const [, setFoodDonationRequest] = useState(null);
   const [donatedFood, setDonatedFood] = useState(false);
 
   const sustainableSteps = [

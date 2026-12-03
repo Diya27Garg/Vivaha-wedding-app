@@ -13,19 +13,39 @@ import BottomNav from "../components/BottomNav";
 import { bookingService } from "../services/bookingService";
 import GlobalNotifications from "../components/GlobalNotifications";
 
+function InfoItem({ icon, label, value, isEditing, onChange, field }) {
+  return (
+  <div style={styles.infoItem}>
+    <div style={styles.infoIcon}>{icon}</div>
+    <div style={styles.infoContent}>
+      <p style={styles.infoLabel}>{label}</p>
+      {isEditing && onChange ? (
+        <input 
+          style={styles.infoInput} 
+          value={value || ""} 
+          onChange={(e) => onChange(field, e.target.value)} 
+          placeholder={`Enter ${label.toLowerCase()}`}
+        />
+      ) : (
+        <p style={styles.infoValue}>{value || "Not set"}</p>
+      )}
+    </div>
+  </div>
+);
+}
+
 export default function CoupleProfile({ user, setUser }) {
   const navigate = useNavigate();
   const [isEditing, setIsEditing] = useState(false);
   const [activeTab, setActiveTab] = useState("personal");
   const [showMeetingModal, setShowMeetingModal] = useState(false);
-  const [selectedBooking, setSelectedBooking] = useState(null);
   const [selectedSlot, setSelectedSlot] = useState(null);
   const [profileImage, setProfileImage] = useState(null);
   const [showUpdateSuccess, setShowUpdateSuccess] = useState(false);
   const fileInputRef = useRef(null);
   
   const [myBookings, setMyBookings] = useState([]);
-  const [reviews, setReviews] = useState([
+  const [reviews] = useState([
     { id: 1, vendor: "Lens & Love Studio", rating: 5, comment: "Amazing photography! Captured every moment perfectly.", date: "2024-01-15" },
     { id: 2, vendor: "Royal Blooms Decor", rating: 4, comment: "Beautiful decor, very professional.", date: "2024-01-10" }
   ]);
@@ -43,13 +63,12 @@ export default function CoupleProfile({ user, setUser }) {
   ];
 
   useEffect(() => {
-    loadBookings();
+    let active = true;
+    bookingService.getCoupleBookings().then((bookings) => {
+      if (active) setMyBookings(bookings);
+    });
+    return () => { active = false; };
   }, []);
-
-  const loadBookings = async () => {
-    const bookings = await bookingService.getCoupleBookings();
-    setMyBookings(bookings);
-  };
 
   const [editedDetails, setEditedDetails] = useState({
     firstName: user?.firstName || "",
@@ -104,8 +123,7 @@ export default function CoupleProfile({ user, setUser }) {
     }
   };
 
-  const scheduleMeeting = (booking) => {
-    setSelectedBooking(booking);
+  const scheduleMeeting = () => {
     setShowMeetingModal(true);
   };
 
@@ -125,24 +143,6 @@ export default function CoupleProfile({ user, setUser }) {
     }
   };
 
-  const InfoItem = ({ icon, label, value, isEditing, onChange, field }) => (
-    <div style={styles.infoItem}>
-      <div style={styles.infoIcon}>{icon}</div>
-      <div style={styles.infoContent}>
-        <p style={styles.infoLabel}>{label}</p>
-        {isEditing && onChange ? (
-          <input 
-            style={styles.infoInput} 
-            value={value || ""} 
-            onChange={(e) => onChange(field, e.target.value)} 
-            placeholder={`Enter ${label.toLowerCase()}`}
-          />
-        ) : (
-          <p style={styles.infoValue}>{value || "Not set"}</p>
-        )}
-      </div>
-    </div>
-  );
 
   const navItems = [
     { icon: "👤", label: "Personal", id: "personal" },

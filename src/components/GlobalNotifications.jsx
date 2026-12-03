@@ -10,12 +10,6 @@ export default function GlobalNotifications({ user }) {
   const [showDropdown, setShowDropdown] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
 
-  useEffect(() => {
-    loadNotifications();
-    // Poll for new notifications every 10 seconds
-    const interval = setInterval(loadNotifications, 10000);
-    return () => clearInterval(interval);
-  }, []);
 
   const loadNotifications = async () => {
     if (!user?.role) return;
@@ -114,6 +108,14 @@ export default function GlobalNotifications({ user }) {
       console.error("Error loading notifications:", error);
     }
   };
+
+  useEffect(() => {
+    loadNotifications();
+    // Poll for new notifications every 10 seconds
+    const interval = setInterval(loadNotifications, 10000);
+    return () => clearInterval(interval);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- poll set up once on mount
+  }, []);
 
   const markAsRead = (notificationId) => {
     setNotifications(prev => 

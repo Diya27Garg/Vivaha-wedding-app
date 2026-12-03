@@ -114,20 +114,10 @@ const categories = [
   { id: "music", label: "Music", icon: "🎵" }
 ];
 
-const premiumBenefits = [
-  { icon: "✦", text: "Unlock all live vendor offers" },
-  { icon: "✦", text: "AI-powered wedding timeline" },
-  { icon: "✦", text: "Priority vendor booking" },
-  { icon: "✦", text: "Dedicated wedding coordinator" },
-  { icon: "✦", text: "Exclusive Power Pair deals" },
-  { icon: "✦", text: "Budget tracking & alerts" },
-];
-
 // Updated Wedding Countdown Component - Redesigned
 const WeddingCountdown = ({ targetDate = "2025-12-15" }) => {
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
   const [scratched, setScratched] = useState(false);
-  const [tipOfDay, setTipOfDay] = useState(null);
   const [isHovered, setIsHovered] = useState(false);
 
   const tips = [
@@ -140,6 +130,7 @@ const WeddingCountdown = ({ targetDate = "2025-12-15" }) => {
     { tip: "Book makeup trials at least 3 months in advance!", category: "Beauty", icon: "💄" },
     { tip: "Send save-the-dates 6-8 months before the wedding!", category: "Planning", icon: "📅" }
   ];
+  const [tipOfDay] = useState(() => tips[Math.floor(Math.random() * tips.length)]);
 
   useEffect(() => {
     const target = new Date(targetDate);
@@ -160,8 +151,6 @@ const WeddingCountdown = ({ targetDate = "2025-12-15" }) => {
         seconds: Math.floor((difference % (60000)) / 1000)
       });
     }, 1000);
-    
-    setTipOfDay(tips[Math.floor(Math.random() * tips.length)]);
     
     return () => clearInterval(interval);
   }, [targetDate]);

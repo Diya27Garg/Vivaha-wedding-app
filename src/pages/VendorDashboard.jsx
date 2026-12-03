@@ -13,13 +13,11 @@ import {
 import HindiLogo from "../components/HindiLogo";
 import BottomNav from "../components/BottomNav";
 import GlobalNotifications from "../components/GlobalNotifications";
-import { bookingService } from "../services/bookingService";
 
 export default function VendorDashboard({ user, setUser }) {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("overview");
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [showNotification, setShowNotification] = useState(false);
   const [showMeetingModal, setShowMeetingModal] = useState(false);
   const [selectedRequest, setSelectedRequest] = useState(null);
   const [showPortfolioModal, setShowPortfolioModal] = useState(false);
@@ -72,7 +70,7 @@ export default function VendorDashboard({ user, setUser }) {
   ]);
 
   // Analytics
-  const [analytics, setAnalytics] = useState({
+  const [analytics] = useState({
     profileViews: 1247,
     inquiryRate: 23,
     conversionRate: 68,
@@ -83,7 +81,7 @@ export default function VendorDashboard({ user, setUser }) {
   });
 
   // AI Insights
-  const [aiInsights, setAiInsights] = useState([
+  const [aiInsights] = useState([
     "Your response rate of 98% is excellent! Top 5% of vendors.",
     "Photos with natural lighting get 40% more inquiries.",
     "Consider adding a video portfolio to increase conversions by 25%."

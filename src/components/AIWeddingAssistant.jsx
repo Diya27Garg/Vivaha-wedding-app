@@ -2,8 +2,14 @@
 import { useState, useRef, useEffect } from "react";
 import { Sparkles, Send, Loader, MessageCircle, Lightbulb, Heart, Calendar, DollarSign, MapPin, Users, X, Minimize2, Maximize2 } from "lucide-react";
 
-export default function AIWeddingAssistant({ user, weddingDetails, onClose, isOpen }) {
-  const [messages, setMessages] = useState([]);
+export default function AIWeddingAssistant({ onClose, isOpen }) {
+  const [messages, setMessages] = useState(() => [
+    {
+      id: 1,
+      role: "assistant",
+      content: "✨ AI Wedding Assistant (Demo Mode)\n\nThis feature will be available in the full version. For now, here are some wedding planning tips:\n\n• Book your venue 8-10 months in advance\n• Set a budget and stick to it\n• Create a wedding checklist\n• Research vendors thoroughly\n• Take breaks to avoid stress"
+    }
+  ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
@@ -13,17 +19,6 @@ export default function AIWeddingAssistant({ user, weddingDetails, onClose, isOp
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
-  useEffect(() => {
-    if (messages.length === 0) {
-      setMessages([
-        {
-          id: 1,
-          role: "assistant",
-          content: "✨ AI Wedding Assistant (Demo Mode)\n\nThis feature will be available in the full version. For now, here are some wedding planning tips:\n\n• Book your venue 8-10 months in advance\n• Set a budget and stick to it\n• Create a wedding checklist\n• Research vendors thoroughly\n• Take breaks to avoid stress\n\nUpgrade to Premium to unlock the complete AI assistant!"
-        }
-      ]);
-    }
-  }, []);
 
   const handleSend = async () => {
     if (!input.trim() || loading) return;
@@ -49,10 +44,6 @@ export default function AIWeddingAssistant({ user, weddingDetails, onClose, isOp
     }, 1000);
   };
 
-  const handleSuggestionClick = (suggestion) => {
-    setInput(suggestion);
-    setTimeout(() => handleSend(), 100);
-  };
 
   const clearChat = () => {
     setMessages([{ 
