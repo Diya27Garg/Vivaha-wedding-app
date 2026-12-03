@@ -54,9 +54,6 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Debug log to check if App is rendering
-  console.log("App rendering, user:", user);
-
   return (
     <BrowserRouter>
       <Routes>
@@ -68,17 +65,17 @@ function App() {
         <Route path="/onboarding/vendor" element={<VendorOnboarding setUser={setUser} />} />
         <Route path="/home" element={<CoupleDashboard user={user} setUser={setUser} />} />
         <Route path="/vendor/dashboard" element={<VendorDashboard user={user} setUser={setUser} />} />
-        <Route path="/checklist" element={<Checklist user={user} />} />
-        <Route path="/inspiration" element={<InspirationBoard user={user} />} />
+        <Route path="/checklist" element={<Checklist user={user} setUser={setUser} />} />
+        <Route path="/inspiration" element={<InspirationBoard user={user} setUser={setUser} />} />
         <Route path="/package" element={<BuildPackage user={user} setUser={setUser} />} />
         <Route path="/profile" element={<CoupleProfile setUser={setUser} user={user} />} />
-        <Route path="/messages" element={<Messaging />} />
+        <Route path="/messages" element={<Messaging user={user} setUser={setUser} />} />
         <Route path="/admin-login" element={<AdminLogin setAdmin={setAdmin} />} />
         <Route path="/admin" element={<AdminDashboard admin={admin} setAdmin={setAdmin} />} />
         <Route path="/premium" element={<PremiumPage user={user} setUser={setUser} />} />
-        <Route path="/invitation-design" element={<InvitationDesign />} />
+        <Route path="/invitation-design" element={<InvitationDesign user={user} setUser={setUser} />} />
         <Route path="/budget-planner" element={<BudgetPlanner />} />
-        <Route path="/wellness" element={<WellnessHub />} />
+        <Route path="/wellness" element={<WellnessHub user={user} setUser={setUser} />} />
         <Route path="/sustainability" element={<SustainabilityHub />} />
         <Route path="/rasam-riwaz" element={<RasamRiwaz />} />
         <Route path="/legal-docs" element={<LegalDocs />} />

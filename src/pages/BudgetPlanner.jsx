@@ -23,7 +23,6 @@ export default function BudgetPlanner() {
   const [editingCategory, setEditingCategory] = useState(null);
   const [showTips, setShowTips] = useState(true);
 
-  const totalAllocated = Object.values(budget.categories).reduce((sum, cat) => sum + cat.allocated, 0);
   const totalSpent = Object.values(budget.categories).reduce((sum, cat) => sum + cat.spent, 0);
   const remaining = budget.total - totalSpent;
   const percentageUsed = (totalSpent / budget.total) * 100;

@@ -12,11 +12,13 @@ import BottomNav from "../components/BottomNav";
 
 export default function SustainabilityHub() {
   const navigate = useNavigate();
-  const [completedSteps, setCompletedSteps] = useState([]);
-  const [points, setPoints] = useState(0);
+  const [completedSteps, setCompletedSteps] = useState(() => {
+    try { return JSON.parse(localStorage.getItem("sustainabilitySteps")) || []; } catch { return []; }
+  });
+  const [points, setPoints] = useState(() => {
+    try { return parseInt(localStorage.getItem("sustainabilityPoints")) || 0; } catch { return 0; }
+  });
   const [selectedCity, setSelectedCity] = useState("");
-  const [showNGOs, setShowNGOs] = useState(false);
-  const [foodDonationRequest, setFoodDonationRequest] = useState(null);
   const [donatedFood, setDonatedFood] = useState(false);
 
   const sustainableSteps = [
@@ -61,15 +63,10 @@ export default function SustainabilityHub() {
   const cities = ["Mumbai", "Delhi", "Jaipur", "Bangalore", "Chennai", "Kolkata"];
 
   useEffect(() => {
-    const savedPoints = localStorage.getItem("sustainabilityPoints");
-    const savedSteps = localStorage.getItem("sustainabilitySteps");
-    if (savedPoints) setPoints(parseInt(savedPoints));
-    if (savedSteps) setCompletedSteps(JSON.parse(savedSteps));
-  }, []);
-
-  useEffect(() => {
-    localStorage.setItem("sustainabilityPoints", points);
-    localStorage.setItem("sustainabilitySteps", JSON.stringify(completedSteps));
+    try {
+      localStorage.setItem("sustainabilityPoints", points);
+      localStorage.setItem("sustainabilitySteps", JSON.stringify(completedSteps));
+    } catch { /* storage unavailable */ }
   }, [points, completedSteps]);
 
   const completeStep = (id) => {

@@ -11,11 +11,9 @@ import HindiLogo from "../components/HindiLogo";
 import BottomNav from "../components/BottomNav";
 import GlobalNotifications from "../components/GlobalNotifications";
 
-export default function InvitationDesign({ user = { premium: false } }) {
+export default function InvitationDesign({ user = { premium: false }, setUser }) {
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [showAIAssistant, setShowAIAssistant] = useState(false);
-  const [selectedTemplate, setSelectedTemplate] = useState(null);
   const [activeCategory, setActiveCategory] = useState("all");
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -200,7 +198,7 @@ export default function InvitationDesign({ user = { premium: false } }) {
           <HindiLogo size="small" />
           <div style={styles.headerRight}>
             <GlobalNotifications user={user} />
-            <button onClick={() => setShowAIAssistant(true)} style={styles.aiBtn}><Sparkles size={20} /></button>
+            <button onClick={() => navigate("/ai-assistant")} style={styles.aiBtn}><Sparkles size={20} /></button>
             <button onClick={() => navigate("/messages")} style={styles.messageBtn}><MessageCircle size={20} /></button>
           </div>
         </div>
@@ -214,7 +212,7 @@ export default function InvitationDesign({ user = { premium: false } }) {
             <div style={styles.sidebarHeader}><HindiLogo size="small" /><button onClick={() => setMenuOpen(false)} style={styles.closeBtn}><X size={22} /></button></div>
             {navItems.map(n => (<div key={n.path} onClick={() => { navigate(n.path); setMenuOpen(false); }} style={styles.sidebarItem}><span style={styles.sidebarIcon}>{n.icon}</span>{n.label}</div>))}
             <div style={styles.divider} /><p style={styles.sidebarSectionTitle}>WEDDING TOOLS</p>
-            {menuItems.map(item => (<div key={item.label} onClick={() => { if (item.isModal) { setShowAIAssistant(true); } else if (item.path) { navigate(item.path); } setMenuOpen(false); }} style={styles.sidebarItem}><span style={styles.sidebarEmoji}>{item.icon}</span>{item.label}</div>))}
+            {menuItems.map(item => (<div key={item.label} onClick={() => { if (item.isModal) { navigate("/ai-assistant"); } else if (item.path) { navigate(item.path); } setMenuOpen(false); }} style={styles.sidebarItem}><span style={styles.sidebarEmoji}>{item.icon}</span>{item.label}</div>))}
             <div style={styles.sidebarFooter}><div onClick={() => { setUser(null); navigate("/"); }} style={styles.logoutBtn}><LogOut size={18} /> Logout</div></div>
           </div>
         </>

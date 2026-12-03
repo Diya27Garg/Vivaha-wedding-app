@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { 
-  Crown, Sparkles, Check, ArrowRight, Shield, Infinity, 
+  Crown, Sparkles, Check, ArrowRight, Shield, Infinity as InfinityIcon, 
   Clock, Star, Users, Calendar, MessageCircle, Gift,
   CreditCard, Wallet, Building2, Lock, Zap, Heart,
   TrendingUp, Award, Phone, Mail, ChevronRight, X
@@ -10,7 +10,7 @@ import {
 import HindiLogo from "../components/HindiLogo";
 import BottomNav from "../components/BottomNav";
 
-export default function PremiumPage({ user, setUser }) {
+export default function PremiumPage({ setUser }) {
   const navigate = useNavigate();
   const [showPayment, setShowPayment] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState("card");
@@ -20,7 +20,7 @@ export default function PremiumPage({ user, setUser }) {
   const premiumFeatures = [
     { icon: <Users size={18} />, title: "50+ Verified Vendors", description: "Access to all premium vendor listings" },
     { icon: <Sparkles size={18} />, title: "AI Wedding Assistant", description: "Personalized planning advice" },
-    { icon: <Infinity size={18} />, title: "Unlimited Boards", description: "Create unlimited inspiration boards" },
+    { icon: <InfinityIcon size={18} />, title: "Unlimited Boards", description: "Create unlimited inspiration boards" },
     { icon: <Calendar size={18} />, title: "Priority Booking", description: "Get faster vendor responses" },
     { icon: <MessageCircle size={18} />, title: "Dedicated Coordinator", description: "1-on-1 wedding planning support" },
     { icon: <TrendingUp size={18} />, title: "Budget Analytics", description: "Smart budget tracking & alerts" }

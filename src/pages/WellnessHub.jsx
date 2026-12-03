@@ -12,13 +12,12 @@ import HindiLogo from "../components/HindiLogo";
 import BottomNav from "../components/BottomNav";
 import GlobalNotifications from "../components/GlobalNotifications";
 
-export default function WellnessHub({ user = { premium: false } }) {
+export default function WellnessHub({ user = { premium: false }, setUser }) {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("meditate");
   const [selectedPlaylist, setSelectedPlaylist] = useState(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [showAIAssistant, setShowAIAssistant] = useState(false);
 
   const yogaSessions = [
     { id: 1, name: "Morning Energy Flow", duration: "20 min", level: "Beginner", instructor: "Priya Sharma", image: "🧘", time: "7:00 AM" },
@@ -57,7 +56,7 @@ export default function WellnessHub({ user = { premium: false } }) {
       setCurrentTip((prev) => (prev + 1) % wellnessTips.length);
     }, 8000);
     return () => clearInterval(interval);
-  }, []);
+  }, [wellnessTips.length]);
 
   const navItems = [
     { icon: <Home size={22} />, label: "Home", path: "/home" },
@@ -86,7 +85,7 @@ export default function WellnessHub({ user = { premium: false } }) {
           <HindiLogo size="small" />
           <div style={styles.headerRight}>
             <GlobalNotifications user={user} />
-            <button onClick={() => setShowAIAssistant(true)} style={styles.aiBtn}><Sparkles size={20} /></button>
+            <button onClick={() => navigate("/ai-assistant")} style={styles.aiBtn}><Sparkles size={20} /></button>
             <button onClick={() => navigate("/messages")} style={styles.messageBtn}><MessageCircle size={20} /></button>
           </div>
         </div>
@@ -100,7 +99,7 @@ export default function WellnessHub({ user = { premium: false } }) {
             <div style={styles.sidebarHeader}><HindiLogo size="small" /><button onClick={() => setMenuOpen(false)} style={styles.closeBtn}><X size={22} /></button></div>
             {navItems.map(n => (<div key={n.path} onClick={() => { navigate(n.path); setMenuOpen(false); }} style={styles.sidebarItem}><span style={styles.sidebarIcon}>{n.icon}</span>{n.label}</div>))}
             <div style={styles.divider} /><p style={styles.sidebarSectionTitle}>WEDDING TOOLS</p>
-            {menuItems.map(item => (<div key={item.label} onClick={() => { if (item.isModal) { setShowAIAssistant(true); } else if (item.path) { navigate(item.path); } setMenuOpen(false); }} style={styles.sidebarItem}><span style={styles.sidebarEmoji}>{item.icon}</span>{item.label}</div>))}
+            {menuItems.map(item => (<div key={item.label} onClick={() => { if (item.isModal) { navigate("/ai-assistant"); } else if (item.path) { navigate(item.path); } setMenuOpen(false); }} style={styles.sidebarItem}><span style={styles.sidebarEmoji}>{item.icon}</span>{item.label}</div>))}
             <div style={styles.sidebarFooter}><div onClick={() => { setUser(null); navigate("/"); }} style={styles.logoutBtn}><LogOut size={18} /> Logout</div></div>
           </div>
         </>
