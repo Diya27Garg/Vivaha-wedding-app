@@ -1,5 +1,5 @@
 // src/pages/BuildPackage.jsx
-import { useState } from "react";
+import { useState, Fragment } from "react";
 import { useNavigate } from "react-router-dom";
 import { 
   Star, Heart, Award, Clock, MapPin, CheckCircle, Camera, 
@@ -24,8 +24,6 @@ export default function BuildPackage({ user, setUser }) {
   const [showBookingModal, setShowBookingModal] = useState(false);
   const [selectedVendorForBooking, setSelectedVendorForBooking] = useState(null);
   const [showOfferModal, setShowOfferModal] = useState(false);
-  const [hoveredVendor, setHoveredVendor] = useState(null);
-  const [showAIAssistant, setShowAIAssistant] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   
   // Persistent Category Filter
@@ -171,13 +169,13 @@ export default function BuildPackage({ user, setUser }) {
         alert(`✅ Booking request sent to ${vendor.name}!\n\nThey will review and respond within 24 hours.`);
         setShowBookingModal(false);
       }
-    } catch (error) {
+    } catch {
       alert("Something went wrong. Please try again.");
     }
   };
 
-  const VendorCard = ({ vendor }) => (
-    <div style={styles.vendorCard} onMouseEnter={() => setHoveredVendor(vendor.id)} onMouseLeave={() => setHoveredVendor(null)}>
+  const renderVendorCard = ({ vendor }) => (
+    <div style={styles.vendorCard}>
       <div style={styles.cardImageContainer}>
         <img src={vendor.image} alt={vendor.name} style={styles.cardImage} />
         {vendor.discount && <div style={styles.discountBadge}>{vendor.discount}</div>}
@@ -202,7 +200,7 @@ export default function BuildPackage({ user, setUser }) {
     </div>
   );
 
-  const VendorDetailModal = ({ vendor, onClose }) => {
+  const renderVendorDetailModal = ({ vendor, onClose }) => {
     if (!vendor) return null;
     
     return (
@@ -244,7 +242,7 @@ export default function BuildPackage({ user, setUser }) {
     );
   };
 
-  const PowerPairCard = ({ title, category1, category2, category1Value, category2Value, onCategory1Change, onCategory2Change, leftVendors, rightVendors, selectedLeft, selectedRight, onLeftSelect, onRightSelect, savings }) => (
+  const renderPowerPairCard = ({ title, category1, category2, category1Value, category2Value, onCategory1Change, onCategory2Change, leftVendors, rightVendors, selectedLeft, selectedRight, onLeftSelect, onRightSelect, savings }) => (
     <div style={styles.powerPairCard}>
       <h3 style={styles.powerPairTitle}>{title}</h3>
       <div style={styles.powerPairCategorySelectors}>
@@ -313,7 +311,7 @@ export default function BuildPackage({ user, setUser }) {
           <HindiLogo size="small" />
           <div style={styles.headerRight}>
             <GlobalNotifications user={user} />
-            <button onClick={() => setShowAIAssistant(true)} style={styles.aiBtn}><Sparkles size={20} /></button>
+            <button onClick={() => navigate("/ai-assistant")} style={styles.aiBtn}><Sparkles size={20} /></button>
             <button onClick={() => setShowCart(true)} style={styles.cartBtn}><ShoppingCart size={22} />{cart.length > 0 && <span style={styles.cartCount}>{cart.length}</span>}</button>
           </div>
         </div>
@@ -327,7 +325,7 @@ export default function BuildPackage({ user, setUser }) {
             <div style={styles.sidebarHeader}><HindiLogo size="small" /><button onClick={() => setMenuOpen(false)} style={styles.closeBtn}><X size={22} /></button></div>
             {navItems.map(n => (<div key={n.path} onClick={() => { navigate(n.path); setMenuOpen(false); }} style={styles.sidebarItem}><span style={styles.sidebarIcon}>{n.icon}</span>{n.label}</div>))}
             <div style={styles.divider} /><p style={styles.sidebarSectionTitle}>WEDDING TOOLS</p>
-            {menuItems.map(item => (<div key={item.label} onClick={() => { if (item.isModal) { setShowAIAssistant(true); } else if (item.path) { navigate(item.path); } setMenuOpen(false); }} style={styles.sidebarItem}><span style={styles.sidebarEmoji}>{item.icon}</span>{item.label}</div>))}
+            {menuItems.map(item => (<div key={item.label} onClick={() => { if (item.isModal) { navigate("/ai-assistant"); } else if (item.path) { navigate(item.path); } setMenuOpen(false); }} style={styles.sidebarItem}><span style={styles.sidebarEmoji}>{item.icon}</span>{item.label}</div>))}
             <div style={styles.sidebarFooter}><div onClick={() => { setUser(null); navigate("/"); }} style={styles.logoutBtn}><LogOut size={18} /> Logout</div></div>
           </div>
         </>
@@ -363,39 +361,24 @@ export default function BuildPackage({ user, setUser }) {
         </div>
 
         {/* All Vendors Tab */}
-        {activeTab === "all" && (<div style={styles.vendorsGrid}>{filteredVendors.map(vendor => <VendorCard key={vendor.id} vendor={vendor} />)}</div>)}
+        {activeTab === "all" && (<div style={styles.vendorsGrid}>{filteredVendors.map(vendor => <Fragment key={vendor.id}>{renderVendorCard({ vendor: vendor })}</Fragment>)}</div>)}
 
         {/* Power Pairs Tab */}
         {activeTab === "pairs" && (
           <div style={styles.powerPairsContainer}>
-            <PowerPairCard title="📸 Photography + Cinematography Package" category1="Photography" category2="Cinematography" category1Value={powerPair1Cat1} category2Value={powerPair1Cat2}
-              onCategory1Change={(cat) => { setPowerPair1Cat1(cat); setSelectedPhotoVendor(null); }}
-              onCategory2Change={(cat) => { setPowerPair1Cat2(cat); setSelectedCineVendor(null); }}
-              leftVendors={vendors.filter(v => v.category === powerPair1Cat1)} rightVendors={vendors.filter(v => v.category === powerPair1Cat2)}
-              selectedLeft={selectedPhotoVendor} selectedRight={selectedCineVendor}
-              onLeftSelect={setSelectedPhotoVendor} onRightSelect={setSelectedCineVendor} savings="₹25,000" />
+            {renderPowerPairCard({ title: "📸 Photography + Cinematography Package", category1: "Photography", category2: "Cinematography", category1Value: powerPair1Cat1, category2Value: powerPair1Cat2, onCategory1Change: (cat) => { setPowerPair1Cat1(cat); setSelectedPhotoVendor(null); }, onCategory2Change: (cat) => { setPowerPair1Cat2(cat); setSelectedCineVendor(null); }, leftVendors: vendors.filter(v => v.category === powerPair1Cat1), rightVendors: vendors.filter(v => v.category === powerPair1Cat2), selectedLeft: selectedPhotoVendor, selectedRight: selectedCineVendor, onLeftSelect: setSelectedPhotoVendor, onRightSelect: setSelectedCineVendor, savings: "₹25,000" })}
             
-            <PowerPairCard title="🎨 Decor + Lighting Package" category1="Decor" category2="Lighting" category1Value={powerPair2Cat1} category2Value={powerPair2Cat2}
-              onCategory1Change={(cat) => { setPowerPair2Cat1(cat); setSelectedDecorVendor(null); }}
-              onCategory2Change={(cat) => { setPowerPair2Cat2(cat); setSelectedLightVendor(null); }}
-              leftVendors={vendors.filter(v => v.category === powerPair2Cat1)} rightVendors={vendors.filter(v => v.category === powerPair2Cat2)}
-              selectedLeft={selectedDecorVendor} selectedRight={selectedLightVendor}
-              onLeftSelect={setSelectedDecorVendor} onRightSelect={setSelectedLightVendor} savings="₹30,000" />
+            {renderPowerPairCard({ title: "🎨 Decor + Lighting Package", category1: "Decor", category2: "Lighting", category1Value: powerPair2Cat1, category2Value: powerPair2Cat2, onCategory1Change: (cat) => { setPowerPair2Cat1(cat); setSelectedDecorVendor(null); }, onCategory2Change: (cat) => { setPowerPair2Cat2(cat); setSelectedLightVendor(null); }, leftVendors: vendors.filter(v => v.category === powerPair2Cat1), rightVendors: vendors.filter(v => v.category === powerPair2Cat2), selectedLeft: selectedDecorVendor, selectedRight: selectedLightVendor, onLeftSelect: setSelectedDecorVendor, onRightSelect: setSelectedLightVendor, savings: "₹30,000" })}
             
-            <PowerPairCard title="💄 Makeup + Mehendi Package" category1="Makeup" category2="Mehendi" category1Value={powerPair3Cat1} category2Value={powerPair3Cat2}
-              onCategory1Change={(cat) => { setPowerPair3Cat1(cat); setSelectedMakeupVendor(null); }}
-              onCategory2Change={(cat) => { setPowerPair3Cat2(cat); setSelectedMehendiVendor(null); }}
-              leftVendors={vendors.filter(v => v.category === powerPair3Cat1)} rightVendors={vendors.filter(v => v.category === powerPair3Cat2)}
-              selectedLeft={selectedMakeupVendor} selectedRight={selectedMehendiVendor}
-              onLeftSelect={setSelectedMakeupVendor} onRightSelect={setSelectedMehendiVendor} savings="₹15,000" />
+            {renderPowerPairCard({ title: "💄 Makeup + Mehendi Package", category1: "Makeup", category2: "Mehendi", category1Value: powerPair3Cat1, category2Value: powerPair3Cat2, onCategory1Change: (cat) => { setPowerPair3Cat1(cat); setSelectedMakeupVendor(null); }, onCategory2Change: (cat) => { setPowerPair3Cat2(cat); setSelectedMehendiVendor(null); }, leftVendors: vendors.filter(v => v.category === powerPair3Cat1), rightVendors: vendors.filter(v => v.category === powerPair3Cat2), selectedLeft: selectedMakeupVendor, selectedRight: selectedMehendiVendor, onLeftSelect: setSelectedMakeupVendor, onRightSelect: setSelectedMehendiVendor, savings: "₹15,000" })}
           </div>
         )}
 
         {/* Solo Experts Tab */}
-        {activeTab === "solo" && (<div style={styles.vendorsGrid}>{soloExperts.filter(v => selectedCategory === "all" || v.category === selectedCategory).map(vendor => <VendorCard key={vendor.id} vendor={vendor} />)}</div>)}
+        {activeTab === "solo" && (<div style={styles.vendorsGrid}>{soloExperts.filter(v => selectedCategory === "all" || v.category === selectedCategory).map(vendor => <Fragment key={vendor.id}>{renderVendorCard({ vendor: vendor })}</Fragment>)}</div>)}
 
         {/* Top Rated Tab */}
-        {activeTab === "top" && (<div style={styles.vendorsGrid}>{topVendors.filter(v => selectedCategory === "all" || v.category === selectedCategory).map(vendor => <VendorCard key={vendor.id} vendor={vendor} />)}</div>)}
+        {activeTab === "top" && (<div style={styles.vendorsGrid}>{topVendors.filter(v => selectedCategory === "all" || v.category === selectedCategory).map(vendor => <Fragment key={vendor.id}>{renderVendorCard({ vendor: vendor })}</Fragment>)}</div>)}
       </div>
 
       {/* Cart Modal */}
@@ -437,7 +420,7 @@ export default function BuildPackage({ user, setUser }) {
       )}
 
       {/* Vendor Detail Modal */}
-      {selectedVendor && <VendorDetailModal vendor={selectedVendor} onClose={() => setSelectedVendor(null)} />}
+      {selectedVendor && renderVendorDetailModal({ vendor: selectedVendor, onClose: () => setSelectedVendor(null) })}
 
       <BottomNav />
     </div>

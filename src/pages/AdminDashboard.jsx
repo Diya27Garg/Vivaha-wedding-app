@@ -22,13 +22,13 @@ export default function AdminDashboard({ admin, setAdmin }) {
     { id: 5, name: "New Vendor Studio", category: "Photography", email: "new@vendor.com", status: "pending", rating: 0, bookings: 0, revenue: "₹0" }
   ]);
 
-  const [couples, setCouples] = useState([
+  const [couples] = useState([
     { id: 1, name: "Priya Sharma", email: "priya@example.com", weddingDate: "2025-12-15", status: "active", bookings: 3 },
     { id: 2, name: "Anjali Verma", email: "anjali@example.com", weddingDate: "2026-01-20", status: "active", bookings: 2 },
     { id: 3, name: "Meera & Karan", email: "meera@example.com", weddingDate: "2025-02-15", status: "inactive", bookings: 1 }
   ]);
 
-  const [bookings, setBookings] = useState([
+  const [bookings] = useState([
     { id: 1, couple: "Priya Sharma", vendor: "Lens & Love Studio", amount: "₹85,000", date: "2025-12-15", status: "confirmed" },
     { id: 2, couple: "Anjali Verma", vendor: "Royal Blooms Decor", amount: "₹1,20,000", date: "2026-01-20", status: "pending" },
     { id: 3, couple: "Meera & Karan", vendor: "Glam by Priya", amount: "₹45,000", date: "2025-02-15", status: "confirmed" }

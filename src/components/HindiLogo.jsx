@@ -2,17 +2,12 @@
 import { useEffect, useState } from "react";
 
 export default function HindiLogo({ animated = false, size = "large" }) {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(!animated);
 
   useEffect(() => {
-    if (animated) {
-      const timer = setTimeout(() => {
-        setIsVisible(true);
-      }, 100);
-      return () => clearTimeout(timer);
-    } else {
-      setIsVisible(true);
-    }
+    if (!animated) return;
+    const timer = setTimeout(() => setIsVisible(true), 100);
+    return () => clearTimeout(timer);
   }, [animated]);
 
   const getFontSize = () => {

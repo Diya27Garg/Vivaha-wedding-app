@@ -1,5 +1,5 @@
 // src/pages/InspirationBoard.jsx
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { 
   Heart, Home, Calendar, Package, User, Plus, Search, 
@@ -12,7 +12,7 @@ import {
 import HindiLogo from "../components/HindiLogo";
 import BottomNav from "../components/BottomNav";
 
-export default function InspirationBoard({ user = { premium: false } }) {
+export default function InspirationBoard({ setUser }) {
   const navigate = useNavigate();
   const [activeBoard, setActiveBoard] = useState(null);
   const [showAddModal, setShowAddModal] = useState(false);
@@ -20,8 +20,8 @@ export default function InspirationBoard({ user = { premium: false } }) {
   const [viewMode, setViewMode] = useState("grid");
   const [filterCategory, setFilterCategory] = useState("all");
   const [menuOpen, setMenuOpen] = useState(false);
-  const [showAIAssistant, setShowAIAssistant] = useState(false);
   const [editingBoard, setEditingBoard] = useState(null);
+  const [showBoardModal, setShowBoardModal] = useState(false);
   const [selectedPin, setSelectedPin] = useState(null);
   const [addType, setAddType] = useState("image");
   
@@ -155,11 +155,12 @@ export default function InspirationBoard({ user = { premium: false } }) {
     };
     setBoards([...boards, board]);
     setNewBoard({ name: "", description: "", color: "#E77291" });
-    setShowAddModal(false);
+    setShowBoardModal(false);
   };
 
   const addPin = () => {
-    if (!newPin.url || !newPin.title) return;
+    if ((!newPin.url && !newPin.sourceLink) || !newPin.title) return;
+    if (!activeBoard && boards.length === 0) return;
     
     const pin = {
       id: Date.now(),
@@ -202,7 +203,6 @@ export default function InspirationBoard({ user = { premium: false } }) {
   };
 
   const deleteBoard = (boardId) => {
-    const boardPins = pins.filter(p => p.boardId === boardId);
     setPins(pins.filter(p => p.boardId !== boardId));
     setBoards(boards.filter(b => b.id !== boardId));
     if (activeBoard?.id === boardId) setActiveBoard(null);
@@ -221,7 +221,7 @@ export default function InspirationBoard({ user = { premium: false } }) {
     window.open(pinterestUrl, "_blank", "width=750,height=700");
   };
 
-  const PinModal = ({ pin, onClose }) => (
+  const renderPinModal = ({ pin, onClose }) => (
     <div style={modalStyles.overlay} onClick={onClose}>
       <div style={modalStyles.modal} onClick={(e) => e.stopPropagation()}>
         <button style={modalStyles.closeBtn} onClick={onClose}><X size={24} /></button>
@@ -284,7 +284,7 @@ export default function InspirationBoard({ user = { premium: false } }) {
           <button onClick={() => setMenuOpen(true)} style={styles.menuBtn}><Menu size={22} /></button>
           <HindiLogo size="small" />
           <div style={styles.headerRight}>
-            <button onClick={() => setShowAIAssistant(true)} style={styles.aiBtn}><Sparkles size={20} /></button>
+            <button onClick={() => navigate("/ai-assistant")} style={styles.aiBtn}><Sparkles size={20} /></button>
             <button onClick={() => navigate("/messages")} style={styles.messageBtn}><MessageCircle size={20} /></button>
           </div>
         </div>
@@ -325,7 +325,7 @@ export default function InspirationBoard({ user = { premium: false } }) {
 
         {/* Action Bar */}
         <div style={styles.actionBar}>
-          <button style={styles.createBoardBtn} onClick={() => { setEditingBoard(null); setNewBoard({ name: "", description: "", color: "#E77291" }); setShowAddModal(true); }}>
+          <button style={styles.createBoardBtn} onClick={() => { setEditingBoard(null); setNewBoard({ name: "", description: "", color: "#E77291" }); setShowBoardModal(true); }}>
             <Plus size={18} /> Create Board
           </button>
           <div style={styles.searchBar}>
@@ -378,7 +378,7 @@ export default function InspirationBoard({ user = { premium: false } }) {
                 </div>
               </div>
             ))}
-            <div style={styles.boardAddCard} onClick={() => { setEditingBoard(null); setNewBoard({ name: "", description: "", color: "#E77291" }); setShowAddModal(true); }}>
+            <div style={styles.boardAddCard} onClick={() => { setEditingBoard(null); setNewBoard({ name: "", description: "", color: "#E77291" }); setShowBoardModal(true); }}>
               <Plus size={32} color="#AC1634" />
               <p>Create New Board</p>
             </div>
@@ -435,7 +435,27 @@ export default function InspirationBoard({ user = { premium: false } }) {
         </div>
       </div>
 
-      {/* Create Board / Add Pin Modal */}
+      {/* Create Board Modal */}
+      {showBoardModal && (
+        <div style={styles.modalOverlay} onClick={() => setShowBoardModal(false)}>
+          <div style={styles.modal} onClick={(e) => e.stopPropagation()}>
+            <div style={styles.modalHeader}>
+              <h3 style={styles.modalTitle}>Create New Board</h3>
+              <button onClick={() => setShowBoardModal(false)} style={styles.modalClose}>✕</button>
+            </div>
+            <div style={styles.modalContent}>
+              <input type="text" placeholder="Board name (e.g. Mehendi Night)" style={styles.modalInput} value={newBoard.name} onChange={(e) => setNewBoard({ ...newBoard, name: e.target.value })} />
+              <textarea placeholder="Description (optional)" style={styles.modalTextarea} rows="2" value={newBoard.description} onChange={(e) => setNewBoard({ ...newBoard, description: e.target.value })} />
+              <div style={styles.modalActions}>
+                <button onClick={() => setShowBoardModal(false)} style={styles.cancelBtn}>Cancel</button>
+                <button onClick={createBoard} style={styles.createBtn}>Create Board</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Add Pin Modal */}
       {showAddModal && (
         <div style={styles.modalOverlay} onClick={() => setShowAddModal(false)}>
           <div style={styles.modal} onClick={(e) => e.stopPropagation()}>
@@ -498,7 +518,7 @@ export default function InspirationBoard({ user = { premium: false } }) {
       )}
 
       {/* Pin Modal */}
-      {selectedPin && <PinModal pin={selectedPin} onClose={() => setSelectedPin(null)} />}
+      {selectedPin && renderPinModal({ pin: selectedPin, onClose: () => setSelectedPin(null) })}
 
       <BottomNav />
     </div>
